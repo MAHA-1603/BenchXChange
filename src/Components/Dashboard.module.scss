@@ -1,0 +1,325 @@
+// --- Variables ---
+$primary-color: #3498db;
+$secondary-color: #2c3e50;
+$light-color: #fff;
+$page-bg: #f4f7f6;
+$border-color: #e1e5e8;
+
+.dashboardContainer {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+// --- Sidebar Styles ---
+.sidebar {
+  width: 260px;
+  background-color: $secondary-color;
+  color: $light-color;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+
+  box-shadow: 7px 0 30px rgba(0, 0, 0, 0.714);
+  z-index: 10; // make sure it's above main content
+  position: relative; // required for z-index
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    span { color: $primary-color; }
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1; // Pushes the logout button to the bottom
+  }
+
+  .navLink, .navLinkActive {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    &:hover {
+      background-color: lighten($secondary-color, 10%);
+      color: $light-color;
+    }
+  }
+
+  .navLinkActive {
+    background-color: $primary-color;
+    color: $light-color;
+  }
+
+
+  .logoutButton {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background-color: lighten($secondary-color, 5%);
+    color: $light-color;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:active {
+      background-color: #6b0707 !important; // 🔴 darker red when clicked
+      transform: scale(0.98); // optional: small press effect
+    }
+
+    &:hover {
+      background-color: #e74c3c; // Red on hover
+    }
+
+    .icon{
+      // margin-right: 1rem;
+      font-size: 1.2rem;
+      margin-bottom: -5px;
+    }
+
+    span{
+      margin-left: 1rem;
+    }
+  }
+}
+
+// --- Main Content Styles ---
+.mainContent {
+  flex: 1;
+  background-color: $page-bg;
+  padding: 2rem 3rem;
+
+  .header {
+    border-bottom: 1px solid $border-color;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+
+    h1 {
+      margin: 0;
+      color: $secondary-color;
+      font-size: 2rem;
+    }
+
+    p {
+      margin: 0.5rem 0 0;
+      color: #7f8c8d;
+    }
+  }
+}
+
+
+
+
+// Existing variables here...
+
+.sidebar {
+  width: 260px;
+  transition: width 0.3s ease;
+  overflow: visible;
+}
+
+.sidebarClosed {
+  width: 70px; // collapsed sidebar
+
+  .logo {
+    font-size: 1.2rem;
+    display: none;
+  }
+  .navLink, .navLinkActive {
+    text-align: center;
+    padding: 0.8rem 0;
+    font-size: 0.9rem;
+  }
+  .logoutButton {
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .nav{
+    margin-top: 5rem;
+  }
+  .logoutButton {
+    justify-content: center;   // center icon
+    gap: 0;                    // remove space
+    span { display: none; }    // hide text, show only icon
+  }
+}
+
+.sidebarClosed ~ .mainContent .toggleButton {
+  left: 2.5rem; // when sidebar collapsed
+}
+
+.sidebarClosed {
+
+  .navLink, .navLinkActive {
+    justify-content: center; // center icons
+    gap: 0; // remove gap when sidebar is collapsed
+    span { display: none; } // hide text, show only icons
+  }
+}
+
+.toggleButton {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: $primary-color;
+  color: $light-color;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem;
+  padding-bottom: 0.2rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+  z-index: 1000;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: darken($primary-color, 10%);
+  }
+}
+
+
+
+
+.navLink, .navLinkActive {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem; // space between icon and text
+  color: #bdc3c7;
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  .icon {
+    font-size: 1.2rem;
+  }
+
+  &:hover {
+    background-color: lighten($secondary-color, 10%);
+    color: $light-color;
+  }
+}
+
+
+//tool-tip styles
+.sidebarClosed {
+  .navLink,.navLinkActive, .logoutButton {
+    position: relative;
+
+    // Tooltip style
+    &[data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 100%; // tooltip on the right side
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(8, 152, 229, 0.605);
+      color: #053b75;
+      padding: 10px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      margin-left: 10px;
+      font-size: 1rem;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    // Optional arrow effect
+    &[data-tooltip]:hover::before {
+      content: "";
+      position: absolute;
+      left: calc(100% + 2px);
+      top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-right-color: rgba(0, 0, 0, 0.85);
+    }   
+  }
+}
+
+
+// --- Profile Section Styles ---
+.profileSection {
+  margin-top: auto; // pushes it above logout
+  // padding: 1rem 0;
+
+  .profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: #bdc3c7;
+    font-weight: 500;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    .icon {
+      font-size: 2rem;
+      color: $primary-color;
+    }
+
+    &:hover {
+      background-color: lighten($secondary-color, 10%);
+      color: $light-color;
+
+      .icon {
+        color: $light-color;
+      }
+    }
+  }
+}
+
+// Collapsed sidebar profile (icon only, tooltip shows on hover)
+.sidebarClosed {
+  .profileSection {
+    .profile {
+      justify-content: center;
+      padding: 0.8rem 0;
+
+      span {
+        display: none; // hide text, keep only icon
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+// .sidebar {
+//   width: 250px;
+//   transition: all 0.3s ease;
+
+//   &.sidebarClosed {
+//     width: 0;
+//     overflow: hidden;
+//   }
+// }
+
+// @media(max-width: 768px) {
+//   .sidebar {
+//     position: absolute;
+//     left: 0;
+//     top: 0;
+//     height: 100%;
+//     z-index: 999;
+//   }
+// }
+
+
+
+
+

@@ -1,0 +1,271 @@
+// $primary-color: #3498db;
+// $secondary-color: #2c3e50;
+// $light-color: #fff;
+// $border-color: #dfe6e9;
+// $error-color: #e74c3c;
+// $success-color: #27ae60;
+
+// .pageWrapper {
+//   display: flex;
+//   gap: 2rem;
+// //   padding: 2rem;
+
+//   @media (max-width: 900px) {
+//     flex-direction: column;
+//   }
+// }
+
+// /* ---------------- FORM ---------------- */
+// .leftForm {
+//   flex: 1;
+//   background: $light-color;
+//   padding: 2rem;
+//   border-radius: 8px;
+//   box-shadow: 0 4px 15px rgba(2, 92, 141, 0.468);
+
+//   h2 { color: $secondary-color; border-bottom: 1px solid $border-color;padding-bottom: 1rem; margin-bottom: 1.5rem; text-align: center; margin-top: 0;}
+//   .inputGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+//   .inputGroup { display: flex; flex-direction: column; margin-bottom: 1rem;
+//     label { font-weight: 600; color: $secondary-color; margin-bottom: 0.5rem; }
+//     input, textarea, select { padding: 0.75rem; border-radius: 6px; border: 1px solid  rgba(22, 62, 104, 0.4); 
+//     &:focus {
+//     outline: none;
+//     border-color: $primary-color;
+//     box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+//   }}
+//     textarea { min-height: 80px; outline:none;}
+
+//   }
+//   .subbutton { width: 100%; padding: 0.8rem; border-radius: 8px; border: none; background: linear-gradient(90deg,#02356ebb,#010e7ca5); color: $light-color; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+// }
+
+// /* ---------------- POSTS ---------------- */
+// .rightPosts {
+//   flex: 1;
+//   padding: 0;
+//   background: transparent;
+//   box-shadow: none;
+
+//   h2 { color: $secondary-color; border-bottom: 1px solid $border-color; padding-bottom: 1rem; margin-bottom: 1rem; text-align: center;}
+// }
+
+// .postsGrid {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 1.5rem;
+// }
+
+// .postCard {
+//   border: 1px solid $border-color;
+//   border-radius: 8px;
+//   padding: 1rem;
+//   background: $light-color;
+//   position: relative;
+//   box-shadow: 0 2px 10px rgba(4, 92, 147, 0.467);
+
+//   h3 { margin: 0 0 0.5rem 0; color: $secondary-color; }
+//   p { margin: 0.25rem 0; color: #7f8c8d; 
+//     span{ font-weight: bold; color: #2c3e50d0;}}
+//   .skills { margin: 0.5rem 0; }
+//   .skillTag { display: inline-block; background: lighten($primary-color,35%); color: darken($primary-color,15%); padding: 0.25rem 0.5rem; border-radius: 12px; margin-right: 0.25rem; margin-bottom: 0.25rem; font-size: 0.8rem; }
+//   .actions { position: absolute; top: 0.5rem; right: 1rem; display: flex; gap: 0.5rem;  }
+//   .actionButton { background: none; border: 1px solid $border-color; padding: 0.5rem; cursor: pointer; color:$secondary-color; }
+//   .edit{ &:hover {background-color: #065bbc8d; color: $light-color;}}
+//   .deleteButton { &:hover { background: $error-color; color: $light-color; } }
+// }
+
+// .viewAll { color: $primary-color; cursor: pointer; margin-top: 0.5rem; }
+
+// /* ---------------- MODAL ---------------- */
+// .modalOverlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+// .modalContent { background: $light-color; padding: 1.5rem; border-radius: 8px; max-width: 500px; width: 100%; display: flex; flex-direction: column; gap: 1rem; }
+// .inputField { padding: 0.5rem; border-radius: 4px; border: 1px solid $border-color; width: 100%; }
+// .modalActions { display: flex; justify-content: flex-end; gap: 1rem; }
+// .saveButton { background: $success-color; color: $light-color; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+// .cancelButton { background: $error-color; color: $light-color; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+
+// /* ---------------- ERRORS & SUCCESS ---------------- */
+// .error { background: lighten($error-color, 38%); color: darken($error-color,15%); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+// .success { background: lighten($success-color,50%); color: darken($success-color,20%); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+
+
+
+
+
+
+
+
+
+
+
+$primary-color: #3498db;
+$secondary-color: #2c3e50;
+$light-color: #fff;
+$border-color: #dfe6e9;
+$error-color: #e74c3c;
+$success-color: #27ae60;
+
+// Slide up animation
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.pageWrapper {
+  display: flex;
+  gap: 2rem;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+  }
+}
+
+.slideUp {
+  animation: slideUp 0.5s ease forwards;
+}
+
+/* ---------------- FORM ---------------- */
+.leftForm {
+  flex: 1;
+  background: $light-color;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(2, 92, 141, 0.468);
+
+  h2 { color: $secondary-color; border-bottom: 1px solid $border-color; padding-bottom: 1rem; margin-bottom: 1.5rem; text-align: center; margin-top: 0; }
+  .inputGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .inputGroup { display: flex; flex-direction: column; margin-bottom: 1rem;
+    label { font-weight: 600; color: $secondary-color; margin-bottom: 0.5rem; }
+    input, textarea, select { padding: 0.75rem; border-radius: 6px; border: 1px solid rgba(22, 62, 104, 0.4);
+      color:#2c3e50; 
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+        box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+      }
+    }
+    textarea { min-height: 80px; outline:none; }
+  }
+  .subbutton { width: 100%; padding: 0.8rem; border-radius: 8px; border: none; background: linear-gradient(90deg,#02356ebb,#010e7ca5); color: $light-color; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+}
+
+/* ---------------- POSTS ---------------- */
+.rightPosts {
+  flex: 1;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+
+  h2 { color: $secondary-color; border-bottom: 1px solid $border-color; padding-bottom: 1rem; margin-bottom: 1rem; text-align: center; }
+}
+
+.postsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.postCard {
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 1rem;
+  padding-left: 1.5rem;
+  background: $light-color;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(4, 92, 147, 0.467);
+    border-left: 0.3rem solid $secondary-color;
+
+
+  h3 { margin: 0 0 0.5rem 0; color: $secondary-color; }
+  p { margin: 0.25rem 0; color: #7f8c8d; 
+    span{ font-weight: bold; color: #2c3e50d0;}
+  }
+  .skills { margin: 0.5rem 0; }
+  .skillTag { display: inline-block; background: lighten($primary-color,35%); color: darken($primary-color,15%); padding: 0.25rem 0.5rem; border-radius: 12px; margin-right: 0.25rem; margin-bottom: 0.25rem; font-size: 0.8rem; }
+  .actions { position: absolute; top: 0.5rem; right: 1rem; display: flex; gap: 0.5rem;  }
+  .actionButton { background: none; border: 1px solid $border-color; padding: 0.5rem; cursor: pointer; color:$secondary-color; }
+  .edit{ &:hover {background-color: #065bbc8d; color: $light-color;} }
+  .deleteButton { &:hover { background: $error-color; color: $light-color; } }
+}
+
+.viewAll { color: $primary-color; cursor: pointer; margin-top: 0.5rem; }
+
+/* ---------------- MODAL ---------------- */
+.modalOverlay { 
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; 
+}
+.modalContent { 
+  background: $light-color; padding: 1.5rem; border-radius: 8px; max-width: 500px; width: 100%; display: flex; flex-direction: column; gap: 1rem; 
+  animation: slideUp 0.4s ease forwards;
+  input{
+    color:#2c3e50;
+  }
+}
+.inputField { padding: 0.5rem; border-radius: 4px; border: 1px solid $border-color; width: 100%; }
+.modalActions { display: flex; justify-content: flex-end; gap: 1rem; }
+.saveButton { background: $success-color; color: $light-color; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+.cancelButton { background: $error-color; color: $light-color; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+
+/* ---------------- ERRORS & SUCCESS ---------------- */
+.error { background: lighten($error-color, 38%); color: darken($error-color,15%); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+.success { background: lighten($success-color,50%); color: darken($success-color,20%); padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+
+
+// // Slide up animation
+// @keyframes slideUp {
+//   0% { opacity: 0; transform: translateY(30px); }
+//   100% { opacity: 1; transform: translateY(0); }
+// }
+
+// .slideUp {
+//   animation: slideUp 0.5s ease forwards;
+// }
+
+// .postsGrid {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 1.5rem;
+
+//   .postCard {
+//     opacity: 0;
+//     animation: slideUp 0.5s ease forwards;
+//   }
+// }
+
+
+
+// Slide-up animation
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(80px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.slideUp {
+  animation: slideUp 0.6s ease forwards;
+}
+
+// Post cards animation
+.postsGrid .postCard {
+  opacity: 0;
+  animation: slideUp 0.9s ease forwards;
+}
+
+
+
+
+// .postsGrid {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 1.5rem;
+//   opacity: 0;
+//   transform: translateY(20px);
+//   animation: slideUp 0.5s forwards;
+// }
+
+// @keyframes slideUp {
+//   to {
+//     opacity: 1;
+//     transform: translateY(0);
+//   }
+// }
+

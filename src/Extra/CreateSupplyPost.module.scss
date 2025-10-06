@@ -1,0 +1,119 @@
+// --- Variables (same as ProfilePage) ---
+$primary-color1: #3498db;
+$secondary-color1: #2c3e50;
+$light-color1: #fff;
+$success-color1: #27ae60;
+$error-color1: #e74c3c;
+$border-color1: #dfe6e9;
+
+// --- Wrapper Styles ---
+.formWrapper {
+  animation: slideUp 1s ease forwards;
+  h2 {
+    color: $secondary-color1;
+    border-bottom: 1px solid $border-color1;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.formContainer {
+  background-color: $light-color1;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.185);
+}
+
+// --- Input Styles ---
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+//   margin-bottom: 1rem;
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $secondary-color1;
+    margin-bottom: 0.5rem;
+  }
+
+  input, textarea, select {
+    padding: 0.9rem;
+    border: 1px solid rgba(33, 69, 106, 0.212);
+    border-radius: 6px;
+    font-size: 1rem;
+    resize: vertical;
+    &:focus {
+      outline: none;
+      border-color: $primary-color1;
+      box-shadow: 0 0 10px rgba($primary-color1, 0.5);
+    }
+  }
+
+  textarea {
+    min-height: 100px;
+  }
+}
+
+// --- Grid Layout for side-by-side inputs ---
+.inputGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+//   margin-bottom: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+}
+// --- Button ---
+.subbutton {
+//   margin-top: 1.5rem;
+  width: 100%;
+//   padding: 0.8rem 1.5rem;
+//   padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+//   background-color: $primary-color1;
+  background: linear-gradient(90deg, #02356ebb 0%, #010e7ca5 100%);
+  color: $light-color1;
+  transition: all 0.3s ease;
+
+  &:hover {
+    // background-color: darken($primary-color1, 10%);
+    background: linear-gradient(90deg, #02346eec 0%, #010d7cec 100%);
+    box-shadow: 0 4px 15px rgba(2, 39, 99, 0.559);
+  }
+
+  &:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+// --- Success & Error ---
+.error, .success {
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease;
+}
+.error { background-color: lighten($error-color1, 38%); color: darken($error-color1, 15%); }
+.success { background-color: lighten($success-color1, 50%); color: darken($success-color1, 20%); }
+
+// --- Animations ---
+@keyframes slideUp {
+  from { transform: translateY(550px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

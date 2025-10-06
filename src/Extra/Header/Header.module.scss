@@ -1,0 +1,130 @@
+.header {
+  background: linear-gradient(to right, #fefefe, #d8e6f6de);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem;
+}
+
+.logo {
+  flex-shrink: 0;
+  margin-right: auto;
+  transition: transform 0.3s ease;
+}
+
+.desktopNav {
+  display: none;
+  margin-left: auto;
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+.logo img {
+  height: 3rem;
+  width: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+.navLink {
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+.navLink:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #2563eb;
+  transition: width 0.3s ease;
+}
+.navLink:hover::after {
+  width: 100%;
+}
+
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  color: #374151;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.menuButton:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+@media (min-width: 768px) {
+  .menuButton {
+    display: none;
+  }
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+.mobileNavLink {
+  color: #374151;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+.mobileNavLink:hover {
+  color: #2563eb;
+  background: #eff6ff;
+  transform: translateX(8px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 

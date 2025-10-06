@@ -1,0 +1,166 @@
+// --- Variables ---
+$primary-color: #3498db;
+$secondary-color: #2c3e50;
+$light-color: #fff;
+$error-color: #e74c3c;
+$font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+// --- Main Page Layout ---
+.loginPage {
+  // 1. Set the background image to cover the full page
+  background-image: 
+    // Add a dark, semi-transparent overlay to ensure text is readable
+    linear-gradient(rgba($secondary-color, 0.6), rgba($secondary-color, 0.6)),
+    url('../assets/man.jpg');
+  background-size: cover;
+  background-position: center;
+  
+  // 2. Center the login form on the page
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  font-family: $font-family;
+  box-sizing: border-box;
+}
+
+// --- "Frosted Glass" Form Container ---
+.formContainer {
+
+  width: 100%;
+  max-width: 420px;
+  padding: 3rem;
+
+  // 3. Create the frosted glass effect
+  background: rgba(255, 255, 255, 0.1); // Semi-transparent background
+  backdrop-filter: blur(10px); // Blurs the image behind the container
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.382); // Subtle border
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+  .logo {
+    font-size: 1.8rem;
+    color: $light-color; // Text color changed to white for contrast
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+    span { color: $primary-color; }
+  }
+
+  h2 {
+    font-size: 2rem;
+    color: $light-color; // Text color changed to white
+    margin-bottom: 0.5rem;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .subtitle{
+    text-align: center;
+    color: rgba($light-color, 0.5); // Lighter text color
+    // margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+}
+
+// --- Form Element Styling ---
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba($light-color, 0.8); // Lighter text color
+    margin-bottom: 0.5rem;
+  }
+  input {
+    padding: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: $light-color; // White input text
+    transition: all 0.3s ease;
+
+    &::placeholder {
+      color: rgba($light-color, 0.5);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+    }
+  }
+}
+
+button {
+  padding: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: $primary-color;
+  color: $light-color;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+
+  &:hover {
+    background: darken($primary-color, 10%);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.signupPrompt {
+  text-align: center;
+  margin-top: 2rem;
+  color: rgba($light-color, 0.7);
+  a {
+    // color: $light-color;
+    color: $primary-color;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// --- Status Message Styles ---
+.error {
+  background-color: lighten($error-color, 10%);
+  color: $light-color;
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 1.5rem; 
+  font-weight: 500;
+}
+
+//ADDED RESPONSIVE STYLES
+@media (max-width: 768px) {
+  .formContainer {
+    padding: 2rem;
+    // width: 90%;
+    // h2 {
+    //   font-size: 1.5rem;
+    // }
+    // .logo {
+    //   font-size: 1.5rem;
+    //   margin-bottom: 1.5rem;
+    // }
+  }
+}
